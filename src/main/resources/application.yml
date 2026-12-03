@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: position-book
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics
