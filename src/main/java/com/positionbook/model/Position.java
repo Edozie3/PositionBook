@@ -33,7 +33,7 @@ public final class Position {
    * Applies a buy or sell to this position.
    *
    * @throws IllegalArgumentException if the trade is a cancel or belongs to another position
-   * @throws ArithmeticException if the quantity would overflow a {@code long};
+   * @throws ArithmeticException if the quantity would overflow a {@code long}
    */
   public void apply(TradeEvent trade) {
     Objects.requireNonNull(trade, "trade must not be null");
@@ -57,7 +57,7 @@ public final class Position {
    * in the history.
    *
    * @throws IllegalArgumentException if the original is a cancel or belongs to another position
-   * @throws ArithmeticException if the quantity would overflow a {@code long};
+   * @throws ArithmeticException if the quantity would overflow a {@code long}
    */
   public void cancel(TradeEvent original) {
     TradeEvent cancellation = TradeEvent.cancellationOf(original);
@@ -73,7 +73,6 @@ public final class Position {
     }
   }
 
-  /** A consistent, immutable copy of the quantity and history, safe to share and serialise. */
   public PositionSnapshot snapshot() {
     readLock.lock();
     try {

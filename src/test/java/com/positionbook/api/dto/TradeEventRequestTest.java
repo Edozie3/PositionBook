@@ -12,12 +12,10 @@ import jakarta.validation.Validation;
 import jakarta.validation.Validator;
 import jakarta.validation.ValidatorFactory;
 import java.util.Set;
-import java.util.stream.Stream;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.NullSource;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -95,11 +93,6 @@ class TradeEventRequestTest {
     assertThat(violations)
         .extracting(violation -> violation.getPropertyPath().toString())
         .containsExactly("action");
-  }
-
-  static Stream<Arguments> invalidIdentifiers() {
-    return Stream.of(null, "", "acc1", "SEC 1", "BRK.B")
-        .flatMap(value -> Stream.of(Arguments.of("account", value), Arguments.of("security", value)));
   }
 
   @ParameterizedTest

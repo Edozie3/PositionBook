@@ -3,6 +3,20 @@
 A Spring Boot REST service that keeps the real-time position for each trading account and security,
 updated by buy, sell and cancel events.
 
+Assumptions:
+
+- Clients may send events and read positions concurrently, so the book has to be thread-safe.
+
+- The events arrive in order with no sequence number or timestamp, so they are processed in the order which they arrive.
+
+- Since events arrive in order a cancel event must have a corresponding buy/sell event. A cancel for an unknown event is rejected.
+
+- Only a buy or sell can be cancelled, and a cancelled trade can't be reinstated.
+
+- Event ids for buys and sells are unique across positions, hence a buy/sell event with an id that has already been 
+  processed should be ignored.
+
+
 ## Prerequisites
 
 - Java 21
@@ -31,10 +45,11 @@ The service runs on <http://localhost:8080>.
 ## Test
 
 ```shell
-mvn test
+mvn verify
 ```
 
-The coverage report is written to `target/site/jacoco/index.html`.
+This runs all the tests, checks coverage and writes the coverage report to
+`target/site/jacoco/index.html`.
 
 ## REST API
 
@@ -45,8 +60,6 @@ The coverage report is written to `target/site/jacoco/index.html`.
 | `GET` | `/api/v1/positions` | All positions |
 | `GET` | `/api/v1/positions/{account}/{security}` | One position with its events |
 
-
-With the service running:
 
 | URL | |
 |---|---|
